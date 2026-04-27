@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body.light-theme {
+  color: #0f2a60;
+  --chart-axis-color: #0f172a;
+  --chat-placeholder-color: rgba(15, 23, 42, 0.45);
+}
+
+body.light-theme * {
+  color: #0f2a60 !important;
+}
+
+body.light-theme .focus-timer-ring {
+  --focus-timer-ring-color: rgba(191, 219, 254, 0.95);
+  --focus-timer-ring-bg: rgba(239, 246, 255, 0.95);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+body.dark-theme {
+  --chart-axis-color: #e2e8f0;
+  --chat-placeholder-color: rgba(203, 213, 225, 0.85);
+}
+
+.chat-placeholder-shadow {
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+.chat-placeholder-shadow::placeholder {
+  color: var(--chat-placeholder-color);
+}
+
+body.light-theme .focus-timer-inner {
+  background: rgba(248, 250, 255, 0.95);
+}
+
+body.light-theme .focus-timer-time {
+  color: #000000 !important;
+}
+
+/* Keep transitions smooth for theme/UI changes. */
+* {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+

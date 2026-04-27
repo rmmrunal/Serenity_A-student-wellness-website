@@ -1,0 +1,20 @@
+const jwt = require("jsonwebtoken");
+
+function requireAuth(req, res, next) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "Missing or invalid authorization token" });
+  }
+
+  const token = header.slice("Bearer ".length);
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = payload; // { userId, anonymous }
+    return next();
+  } catch (e) {
+    return res.status(401).json({ message: "Invalid or expired token" });
+  }
+}
+
+module.exports = { requireAuth };
+
